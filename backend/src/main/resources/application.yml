@@ -1,4 +1,18 @@
+server:
+  port: 8080
+
 spring:
   threads:
     virtual:
       enabled: true
+  mvc:
+    apiversion:
+      use:
+        header: "X-API-Version"
+      default: "1.0"
+      supported: ["1.0", "2.0"]
+
+logging:
+  level:
+    org.springframework: DEBUG
+    org.springframework.boot.diagnostics: TRACE
