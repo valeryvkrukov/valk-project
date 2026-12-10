@@ -3,6 +3,8 @@
     "version": "1.0.0",
     "private": true,
     "scripts": {
-        "backend:dev": "cd backend && ./gradlew bootRun"
+        "backend:dev": "cd backend && ./gradlew bootRun",
+        "frontend:start": "pnpm --filter host-app --filter products-mfe --parallel dev",
+        "dev": "pnpm --parallel dev"
     }
 }
