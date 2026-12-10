@@ -1,0 +1,8 @@
+{
+    "name": "ValK Project",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "backend:dev": "cd backend && ./gradlew bootRun"
+    }
+}

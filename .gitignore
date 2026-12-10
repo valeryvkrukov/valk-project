@@ -1,0 +1,21 @@
+# --- BACKEND (Kotlin/Gradle) ---
+**/build/
+**/.gradle/
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# --- FRONTEND (Node/MFE) ---
+node_modules/
+.npm
+dist/
+*.tsbuildinfo
+
+# --- DEV ENV (IntelliJ IDEA & OS) ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.DS_Store
+Thumbs.log
+*.log
+.env*
