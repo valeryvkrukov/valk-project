@@ -9,6 +9,7 @@ export default defineConfig({
             name: 'host-app',
             remotes: {
                 products_mfe: 'products_mfe@http://localhost:3001/remoteEntry.js',
+                cart_mfe: 'cart_mfe@http://localhost:3002/remoteEntry.js',
             },
             shared: {
                 react: {

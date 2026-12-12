@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import LoginForm from './components/LoginForm';
 
 const RemoteProductList = React.lazy(() => import('products_mfe/ProductList'));
+const RemoteCart = React.lazy(() => import('cart_mfe/Cart'));
 
 function MainContent() {
     const { token, username, logout } = useAuth();
@@ -20,15 +21,19 @@ function MainContent() {
                     Logout
                 </button>
             </div>
-            <main>
-                <Suspense fallback={
-                    <div style={{ padding: '20px', background: '#eee', borderRadius: '8px', color: '#555' }}>
-                        Remote module Products MFE is being loaded...
-                    </div>
-                }>
-                    <RemoteProductList />
-                </Suspense>
-            </main>
+            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
+                <main>
+                    <Suspense fallback={<div style={{ padding: '20px' }}>⏳ Загрузка каталога...</div>}>
+                        <RemoteProductList />
+                    </Suspense>
+                </main>
+
+                <aside>
+                    <Suspense fallback={<div style={{ padding: '20px' }}>⏳ Загрузка корзины...</div>}>
+                        <RemoteCart />
+                    </Suspense>
+                </aside>
+            </div>
         </>
     );
 }

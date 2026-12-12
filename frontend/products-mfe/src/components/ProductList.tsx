@@ -88,14 +88,25 @@ export default function ProductList() {
                     {products.map((product) => (
                         <li
                             key={product.id}
-                            style={{ padding: '10px', marginBottom: '8px', background: 'white', borderRadius: '4px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', justifyContent: 'space-between' }}
+                            style={{ padding: '10px', marginBottom: '8px', background: 'white', borderRadius: '4px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
                         >
                             {apiVersion === 'v1' ? (
                                 <span style={{ fontWeight: 'bold' }}>{product.name}</span>
                             ) : (
                                 <>
-                                    <span style={{ fontWeight: 'bold' }}>{product.name}</span>
-                                    <span style={{ color: '#28a745', fontWeight: 'bold' }}>${product.price}</span>
+                                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                        <span style={{ fontWeight: 'bold' }}>{product.name}</span>
+                                        <span style={{ color: '#28a745', fontSize: '14px' }}>${product.price}</span>
+                                    </div>
+                                    <button
+                                        onClick={() => {
+                                            const event = new CustomEvent('add-to-cart', {
+                                                detail: { id: product.id, title: product.name, price: product.price }
+                                            });
+                                            window.dispatchEvent(event);
+                                        }}
+                                        style={{ padding: '6px 12px', background: '#ffc107', color: '#000', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+                                    >＋</button>
                                 </>
                             )}
                         </li>
