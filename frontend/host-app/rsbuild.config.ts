@@ -1,6 +1,7 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
+import tailwindcssPostcss from '@tailwindcss/postcss';
 
 export default defineConfig({
     plugins: [
@@ -33,5 +34,10 @@ export default defineConfig({
         protocol: 'ws',
         host: 'localhost',
         port: 3000,
+    },
+    tools: {
+        postcss: (config) => {
+            config.postcssOptions?.plugins?.push(tailwindcssPostcss);
+        },
     },
 });

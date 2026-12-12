@@ -35,38 +35,45 @@ export default function LoginForm() {
     };
 
     return (
-        <div style={{ maxWidth: '400px', margin: '40px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px', background: '#fff' }}>
-            <h3 style={{ marginTop: 0 }}>Login</h3>
-            <form onSubmit={handleSubmit}>
-                <div style={{ marginBottom: '10px' }}>
-                    <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px' }}>Username:</label>
+        <div className="w-full max-w-md mx-auto mt-16 bg-white border border-slate-200 rounded-xl shadow-sm p-8">
+            <div className="text-center mb-6">
+                <h3 className="text-xl font-bold text-slate-900">Authorisation</h3>
+                <p className="text-xs text-slate-400 mt-1">Fill in the demo backend credentials</p>
+            </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Username</label>
                     <input
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        style={{ width: '100%', padding: '8px', boxSizing: 'border-box', borderRadius: '4px', border: '1px solid #ccc' }}
-                        placeholder="Enter admin"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-colors"
+                        placeholder="admin"
                         required
                     />
                 </div>
-                <div style={{ marginBottom: '15px' }}>
-                    <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px' }}>Password:</label>
+                <div>
+                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Password</label>
                     <input
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        style={{ width: '100%', padding: '8px', boxSizing: 'border-box', borderRadius: '4px', border: '1px solid #ccc' }}
-                        placeholder="Enter admin123"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-colors"
+                        placeholder="••••••••"
                         required
                     />
                 </div>
-                {error && <p style={{ color: 'red', fontSize: '14px', margin: '0 0 10px 0' }}>{error}</p>}
+                {error && (
+                    <div className="p-3 bg-red-50 border border-red-100 rounded-lg text-xs text-red-600 font-medium">
+                        ⚠️ {error}
+                    </div>
+                )}
                 <button
                     type="submit"
                     disabled={loading}
-                    style={{ width: '100%', padding: '10px', background: '#28a745', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+                    className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer shadow-xs disabled:opacity-50"
                 >
-                    {loading ? 'Logging in...' : 'Login'}
+                    {loading ? 'Checking...' : 'Login'}
                 </button>
             </form>
         </div>

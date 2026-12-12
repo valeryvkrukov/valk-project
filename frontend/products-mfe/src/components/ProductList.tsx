@@ -51,67 +51,64 @@ export default function ProductList() {
     }, [apiVersion]);
 
     return (
-        <div style={{ padding: '15px', border: '1px solid #ddd', borderRadius: '8px', background: '#f9f9f9' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                <h3 style={{ margin: 0 }}>Microfrontend: Product List</h3>
+        <div className="bg-white border border-slate-200 rounded-xl shadow-xs p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+                <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span>📦</span> Product Catalog
+                </h3>
 
-                <div>
-                    <span style={{ marginRight: '10px', fontSize: '14px', fontWeight: 'bold' }}>API version:</span>
+                <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg self-start sm:self-auto">
                     <button
                         onClick={() => setApiVersion('v1')}
-                        style={{
-                            padding: '5px 10px',
-                            backgroundColor: apiVersion === 'v1' ? '#007bff' : '#ccc',
-                            color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', marginRight: '5px'
-                        }}
+                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all cursor-pointer ${apiVersion === 'v1' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'}`}
                     >
                         v1 (Public)
                     </button>
                     <button
                         onClick={() => setApiVersion('v2')}
-                        style={{
-                            padding: '5px 10px',
-                            backgroundColor: apiVersion === 'v2' ? '#007bff' : '#ccc',
-                            color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer'
-                        }}
+                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all cursor-pointer ${apiVersion === 'v2' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'}`}
                     >
-                        v2 (Private with JWT)
+                        v2 (JWT Protection)
                     </button>
                 </div>
             </div>
 
-            {loading && <p style={{ color: '#666' }}>Loading products from backend...</p>}
-            {error && <p style={{ color: 'red' }}>⚠️ {error}</p>}
+            {loading && <div className="text-center text-sm text-slate-400 py-6 animate-pulse">Loading data from API...</div>}
+            {error && <div className="p-4 bg-red-50 border border-red-100 rounded-xl text-sm text-red-600 font-medium">⚠️ {error}</div>}
 
             {!loading && !error && (
-                <ul style={{ listStyleType: 'none', padding: 0 }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {products.map((product) => (
-                        <li
+                        <div
                             key={product.id}
-                            style={{ padding: '10px', marginBottom: '8px', background: 'white', borderRadius: '4px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                            className="p-4 bg-white border border-slate-100 rounded-xl hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between gap-4"
                         >
                             {apiVersion === 'v1' ? (
-                                <span style={{ fontWeight: 'bold' }}>{product.name}</span>
+                                <span className="font-semibold text-slate-800 text-sm">{product.name}</span>
                             ) : (
                                 <>
-                                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                        <span style={{ fontWeight: 'bold' }}>{product.name}</span>
-                                        <span style={{ color: '#28a745', fontSize: '14px' }}>${product.price}</span>
+                                    <div className="flex flex-col">
+                                        <span className="font-bold text-slate-900 text-sm">{product.name}</span>
+                                        <span className="text-xs text-slate-400 mt-0.5">ID: #00{product.id}</span>
                                     </div>
-                                    <button
-                                        onClick={() => {
-                                            const event = new CustomEvent('add-to-cart', {
-                                                detail: { id: product.id, title: product.name, price: product.price }
-                                            });
-                                            window.dispatchEvent(event);
-                                        }}
-                                        style={{ padding: '6px 12px', background: '#ffc107', color: '#000', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-                                    >＋</button>
+                                    <div className="flex items-center justify-between border-t border-slate-50 pt-3 mt-auto">
+                                        <span className="text-base font-extrabold text-emerald-600">${product.price}</span>
+                                        <button
+                                            onClick={() => {
+                                                window.dispatchEvent(new CustomEvent('add-to-cart', {
+                                                    detail: { id: product.id, title: product.name, price: product.price }
+                                                }));
+                                            }}
+                                            className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                                        >
+                                            Add
+                                        </button>
+                                    </div>
                                 </>
                             )}
-                        </li>
+                        </div>
                     ))}
-                </ul>
+                </div>
             )}
         </div>
     );

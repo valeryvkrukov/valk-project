@@ -1,3 +1,4 @@
+import './index.css';
 import React, { Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -14,39 +15,46 @@ function MainContent() {
     }
 
     return (
-        <>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#e9ecef', padding: '10px 20px', borderRadius: '6px', marginBottom: '20px' }}>
-                <span>Hi, <strong>{username}</strong>! You are successfully logged in.</span>
-                <button onClick={logout} style={{ padding: '5px 10px', background: '#dc3545', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+        <div className="space-y-6">
+            <div className="flex justify-between items-center bg-white border border-slate-200 px-6 py-4 rounded-xl shadow-xs">
+                <div className="text-sm text-slate-600">
+                    Current session: <span className="font-semibold text-slate-900">{username}</span>
+                </div>
+                <button
+                    onClick={logout}
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+                >
                     Logout
                 </button>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
-                <main>
-                    <Suspense fallback={<div style={{ padding: '20px' }}>⏳ Загрузка каталога...</div>}>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                    <Suspense fallback={<div className="p-8 bg-white border border-slate-200 rounded-xl text-center text-slate-400 animate-pulse">Loading catalog...</div>}>
                         <RemoteProductList />
                     </Suspense>
-                </main>
-
-                <aside>
-                    <Suspense fallback={<div style={{ padding: '20px' }}>⏳ Загрузка корзины...</div>}>
+                </div>
+                <div className="lg:col-span-1">
+                    <Suspense fallback={<div className="p-8 bg-white border border-slate-200 rounded-xl text-center text-slate-400 animate-pulse">Loading cart...</div>}>
                         <RemoteCart />
                     </Suspense>
-                </aside>
+                </div>
             </div>
-        </>
+        </div>
     );
 }
 
 function App() {
     return (
         <AuthProvider>
-            <div style={{ fontFamily: 'sans-serif', maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-                <header style={{ borderBottom: '2px solid #333', paddingBottom: '10px', marginBottom: '20px' }}>
-                    <h1 style={{ color: '#333', margin: 0 }}>🏛️ Host Shell Container (React 19)</h1>
-                    <p style={{ color: '#666', margin: '5px 0 0 0' }}>Monorepo MFE Architecture with JWT</p>
-                </header>
-                <MainContent />
+            <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+                <div className="max-w-7xl mx-auto space-y-8">
+                    <header className="border-b border-slate-200 pb-5">
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">🏛️ ValK Enterprise Console</h1>
+                        <p className="mt-2 text-sm text-slate-500">Microfrontend platform (React 19 + Rsbuild) with JWT authentication and Spring Boot 4.2 API</p>
+                    </header>
+                    <MainContent />
+                </div>
             </div>
         </AuthProvider>
     );
